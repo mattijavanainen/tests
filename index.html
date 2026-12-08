@@ -3,30 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jakolaskut</title>
+<title>Enkun koe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: friendly workbook page, calm and encouraging, big touch targets for a 9-year-old.
-   IDEA: the purple "Tiivistelmä" page of the maths book, orange floorballs shared into bowls.
-   PICTURE: real balls that fly into bowls, bags and dashed groups; the task itself is the picture.
-   COLOUR and TYPE: lavender page, deep plum ink, floorball orange, sunny yellow buttons; Baloo 2 + Atkinson Hyperlegible.
-   LAYOUT: question on top, picture left and number pad right on a landscape iPad, stacked in portrait. */
-:root{--bg:#EEE8F7;--paper:#FFFFFF;--ink:#2B1F45;--soft:#66588A;--plum:#5B3E96;--ball:#F26B3A;--sun:#FFC83D;--line:#D8CCEA;--chip:#E5DCF3;--ok:#1F8F55;--bad:#CF3A57;--bowl:#CFC4EE;--edge:#8E7CC7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1A1428;--paper:#271F3A;--ink:#EEE7FA;--soft:#B6A8D2;--plum:#C7B2F2;--line:#3E3358;--chip:#33294C;--ok:#5ACB86;--bad:#F2899D;--bowl:#45396A;--edge:#7E6CB8;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#1A1428;--paper:#271F3A;--ink:#EEE7FA;--soft:#B6A8D2;--plum:#C7B2F2;--line:#3E3358;--chip:#33294C;--ok:#5ACB86;--bad:#F2899D;--bowl:#45396A;--edge:#7E6CB8;color-scheme:dark}
+/* VOICE: cheerful practice booklet for a 9-year-old before an English test; short Finnish instructions, English in focus.
+   IDEA: the pink workbook page with speech bubbles; every task is a bubble the child answers.
+   PICTURE: the task card itself, big English words, tiles, number-free buttons; animal emoji only in the counting task.
+   COLOUR and TYPE: workbook magenta on blush paper, deep plum ink, sky-blue bubble, lemon buttons; Fredoka + Atkinson Hyperlegible.
+   LAYOUT: one centred column up to 900px; start screen with chapter and task choices, then a sticky score bar. */
+:root{--bg:#FBEAF2;--paper:#FFFFFF;--ink:#3A1630;--soft:#7A5570;--mag:#B4306F;--sky:#D7ECF7;--sun:#FFD54A;--line:#EBCFDD;--chip:#F6DDE9;--ok:#1E8A52;--bad:#C9314E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#22121C;--paper:#30192A;--ink:#F7E8F0;--soft:#CDA9BF;--mag:#F08BBE;--sky:#1E3644;--line:#4A2C40;--chip:#3D2235;--ok:#5BCB8B;--bad:#F48CA1;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#22121C;--paper:#30192A;--ink:#F7E8F0;--soft:#CDA9BF;--mag:#F08BBE;--sky:#1E3644;--line:#4A2C40;--chip:#3D2235;--ok:#5BCB8B;--bad:#F48CA1;color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:19px/1.4 "Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{background:var(--bg);color:var(--ink);font:19px/1.45 "Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-h1,h2,h3{font-family:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
-button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
 .screen{display:none}.screen.on{display:block}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 22px 40px}
-.ball{display:inline-block;flex:none;width:32px;height:32px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23F26B3A'/%3E%3Cg fill='%23C24A1F'%3E%3Ccircle cx='12' cy='14' r='2.6'/%3E%3Ccircle cx='23' cy='10' r='2.6'/%3E%3Ccircle cx='30' cy='20' r='2.6'/%3E%3Ccircle cx='20' cy='21' r='2.6'/%3E%3Ccircle cx='11' cy='26' r='2.6'/%3E%3Ccircle cx='24' cy='31' r='2.6'/%3E%3C/g%3E%3Ccircle cx='15' cy='8.5' r='2' fill='%23fff' opacity='.75'/%3E%3C/svg%3E") center/contain no-repeat}
-.big{background:var(--sun);color:#2B1F45;font:800 30px/1 "Baloo 2",system-ui,sans-serif;padding:20px 40px 16px;border-radius:22px;box-shadow:0 6px 0 #C99016;min-height:72px}
-.big:active{transform:translateY(4px);box-shadow:0 2px 0 #C99016}
+.wrap{max-width:960px;margin:0 auto;padding:20px 22px 40px}
+.big{background:var(--sun);color:#3A1630;font:700 28px/1 Fredoka,system-ui,sans-serif;padding:18px 36px;border-radius:22px;box-shadow:0 6px 0 #D1A51C;min-height:68px}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #D1A51C}
 .ghost{padding:12px 20px;border-radius:18px;border:3px solid var(--line);background:var(--paper);font-weight:700;min-height:56px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -34,131 +33,103 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 <body>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;margin:6px 0 10px}
-.hero h1{font-size:clamp(48px,7.5vw,84px);color:var(--plum)}
-.hero p{margin:8px 0 0;color:var(--soft);font-size:20px;max-width:34ch}
-.hero svg{width:100%;height:auto;display:block}
-.pick h2{font-size:26px;margin:20px 0 10px}
+.top{background:var(--mag);color:#fff;padding:26px max(5vw,22px) 30px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-60px;bottom:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+.top h1{font-size:clamp(44px,7vw,76px)}
+.top p{margin:8px 0 0;font-size:20px;max-width:40ch;opacity:.95}
+.bubbles{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
+.bub{background:#fff;color:#3A1630;font:600 20px/1.2 Fredoka,system-ui,sans-serif;padding:10px 16px;border-radius:18px 18px 18px 4px}
+.bub:nth-child(2){background:#D7ECF7;border-radius:18px 18px 4px 18px}
+.bub:nth-child(3){background:#FFF1B8}
+.pick h2{font-size:26px;margin:24px 0 10px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
-.opt{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--paper);border:3px solid var(--line);font-weight:700;font-size:19px;min-height:58px}
-.opt small{font-weight:400;color:var(--soft);font-size:16px}
-.opt[aria-pressed=true]{border-color:var(--plum);background:var(--plum);color:var(--paper)}
-.opt[aria-pressed=true] small{color:inherit;opacity:.85}
+.opt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:10px 18px;border-radius:20px;background:var(--paper);border:3px solid var(--line);font-weight:700;font-size:19px;min-height:60px;text-align:left;line-height:1.2}
+.opt small{font-weight:400;color:var(--soft);font-size:15px}
+.opt[aria-pressed=true]{border-color:var(--mag);background:var(--mag);color:#fff}
+.opt[aria-pressed=true] small{color:inherit;opacity:.9}
 .go{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .best{color:var(--soft);font-size:18px;margin-top:14px;min-height:1.4em}
-@media (max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-width:460px}}
 </style>
-<section class="screen on" id="start"><div class="wrap">
-  <div class="hero">
-    <div>
-      <h1>Jakolaskut</h1>
-      <p>Jaa palloja, tee ryhmiä ja laske. Oikea vastaus ensimmäisellä yrityksellä antaa 10 pistettä.</p>
+<section class="screen on" id="start">
+  <div class="top">
+    <h1>Enkun koe</h1>
+    <p>Kappaleet 4 The street party ja 5 Funny farm. Valitse, mitä harjoittelet.</p>
+    <div class="bubbles" aria-hidden="true"><span class="bub">How many rabbits?</span><span class="bub">I see six rabbits.</span><span class="bub">Granddad is very clever!</span></div>
+  </div>
+  <div class="wrap">
+    <div class="pick">
+      <h2>Mikä kappale?</h2>
+      <div class="row" data-group="unit">
+        <button class="opt" data-v="all" aria-pressed="true">Molemmat</button>
+        <button class="opt" data-v="4" aria-pressed="false">4 The street party<small>perhe, am / is / are</small></button>
+        <button class="opt" data-v="5" aria-pressed="false">5 Funny farm<small>lemmikit, yksi vai monta</small></button>
+      </div>
+      <h2>Mitä harjoitellaan?</h2>
+      <div class="row" data-group="kind" id="kinds"></div>
     </div>
-    <svg viewBox="0 0 420 220" role="img" aria-label="Kymmenen palloa jaetaan kahteen kulhoon">
-      <defs>
-        <symbol id="fball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#F26B3A"/><g fill="#C24A1F"><circle cx="12" cy="14" r="2.6"/><circle cx="23" cy="10" r="2.6"/><circle cx="30" cy="20" r="2.6"/><circle cx="20" cy="21" r="2.6"/><circle cx="11" cy="26" r="2.6"/><circle cx="24" cy="31" r="2.6"/></g><circle cx="15" cy="8.5" r="2" fill="#fff" opacity=".75"/></symbol>
-      </defs>
-      <g stroke-width="2" stroke-dasharray="5 5" fill="none">
-        <path d="M30 40 L120 150M110 40 L125 150M190 40 L130 150M270 40 L135 150M350 40 L140 150" stroke="#4E83C9"/>
-        <path d="M70 40 L285 150M150 40 L290 150M230 40 L295 150M310 40 L300 150M390 40 L305 150" stroke="#E86A86"/>
-      </g>
-      <g>
-        <use href="#fball" x="12" y="20" width="36" height="36"/><use href="#fball" x="52" y="20" width="36" height="36"/><use href="#fball" x="92" y="20" width="36" height="36"/><use href="#fball" x="132" y="20" width="36" height="36"/><use href="#fball" x="172" y="20" width="36" height="36"/>
-        <use href="#fball" x="212" y="20" width="36" height="36"/><use href="#fball" x="252" y="20" width="36" height="36"/><use href="#fball" x="292" y="20" width="36" height="36"/><use href="#fball" x="332" y="20" width="36" height="36"/><use href="#fball" x="372" y="20" width="36" height="36"/>
-      </g>
-      <g stroke="#7E6CB8" stroke-width="4">
-        <path d="M50 140 h150 l-14 62 q-4 10 -16 10 h-90 q-12 0 -16 -10z" fill="#BFB2EA"/>
-        <ellipse cx="125" cy="140" rx="75" ry="12" fill="#DCD3F5"/>
-        <path d="M220 140 h150 l-14 62 q-4 10 -16 10 h-90 q-12 0 -16 -10z" fill="#BFB2EA"/>
-        <ellipse cx="295" cy="140" rx="75" ry="12" fill="#DCD3F5"/>
-      </g>
-    </svg>
-  </div>
-
-  <div class="pick">
-    <h2>Mitä harjoitellaan?</h2>
-    <div class="row" data-group="kind" id="kinds"></div>
-    <h2>Kuinka isoja lukuja?</h2>
-    <div class="row" data-group="level">
-      <button class="opt" data-v="easy" aria-pressed="true">Helpompi <small>jakajat 2–5</small></button>
-      <button class="opt" data-v="hard" aria-pressed="false">Haastavampi <small>jakajat 2–10</small></button>
+    <div class="go">
+      <button class="big" id="play">Aloita</button>
+      <button class="ghost" id="listBtn">Sanalista</button>
     </div>
+    <div class="best" id="best"></div>
   </div>
-  <div class="go">
-    <button class="big" id="play">Aloita peli</button>
-    <button class="ghost" id="memoBtn">Muistilista</button>
-  </div>
-  <div class="best" id="best"></div>
-</div></section>
+</section>
 
 <style>
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:14px;padding:12px 22px}
-.quit{height:52px;min-width:52px;padding:0 14px;border-radius:999px;background:var(--paper);border:3px solid var(--line);font-size:20px;font-weight:700;flex:none}
+.quit{height:52px;min-width:52px;padding:0 14px;border-radius:999px;background:var(--paper);border:3px solid var(--line);font-size:19px;font-weight:700;flex:none}
 .quit.ask{background:var(--bad);border-color:var(--bad);color:#fff}
 .progress{flex:1;display:flex;gap:6px}
 .progress i{flex:1;height:12px;border-radius:6px;background:var(--line)}
 .progress i.ok{background:var(--ok)}.progress i.half{background:var(--sun)}.progress i.miss{background:var(--bad)}.progress i.now{background:var(--soft)}
-.score{font:800 30px/1 "Baloo 2",system-ui,sans-serif;color:var(--plum);min-width:3.2em;text-align:right}
+.score{font:700 30px/1 Fredoka,system-ui,sans-serif;color:var(--mag);min-width:3.2em;text-align:right}
 .score small{display:block;font:400 15px "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--soft)}
-.stage{max-width:1100px;margin:0 auto;padding:4px 22px 30px;display:grid;gap:18px}
-.q{font:800 clamp(24px,3.4vw,34px)/1.15 "Baloo 2",system-ui,sans-serif}
-.q.story{font:400 clamp(21px,2.6vw,25px)/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;background:var(--paper);border-radius:22px;padding:18px 22px;max-width:60ch}
-.q b{color:var(--plum)}
-.work{background:var(--paper);border-radius:26px;padding:18px;display:grid;gap:16px;align-content:start}
-.pile{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;padding:6px;border-radius:16px;cursor:pointer}
-.bowls{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.bowl{width:clamp(110px,20vw,170px);min-height:104px;background:var(--bowl);border:4px solid var(--edge);border-top-width:9px;border-radius:12px 12px 46% 46%/12px 12px 38% 38%;padding:10px 12px 20px;display:flex}
-.bowl .in,.left .in,.bag .in{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-start;width:100%}
-.bowl .ball,.bag .ball,.left .ball{width:28px;height:28px}
-.left[hidden]{display:none}
-.left{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--soft)}
-.left .in{justify-content:flex-start;width:auto}
-.vtools{display:flex;flex-wrap:wrap;gap:10px}
-.field{display:flex;flex-wrap:wrap;gap:8px;align-items:center;cursor:pointer;min-height:60px}
-.grp{display:inline-flex;flex-wrap:wrap;gap:4px;padding:6px;border:3px dashed var(--soft);border-radius:14px}
-.grp.new{animation:pop .4s ease-out}
-.bags{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding-top:16px}
-.bag{position:relative;width:100px;min-height:120px;padding:12px 8px;border-radius:12px;background:repeating-linear-gradient(135deg,#BFE0F4 0 14px,#A9D3EE 14px 28px);border:3px solid #7DB8DE}
-.bag::before{content:"";position:absolute;left:30%;right:30%;top:-20px;height:20px;border:5px solid #4A9BD1;border-bottom:0;border-radius:14px 14px 0 0}
-.pad{display:grid;gap:18px;align-content:start}
-.expr{font:800 clamp(38px,5.6vw,60px)/1.1 "Baloo 2",system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.22em;text-align:center}
-.stage.side .expr{font-size:clamp(34px,4.2vw,50px)}
-.expr.lines{flex-direction:column;gap:.12em}
-.expr.lines>div{display:flex;align-items:center;gap:.22em;flex-wrap:wrap;justify-content:center}
-.expr .given{color:var(--soft)}
-.nw{display:inline-flex;align-items:center;gap:.22em;white-space:nowrap}
-.expr.word{font-size:clamp(24px,3.2vw,32px);flex-direction:column;gap:.4em}
-.expr.word>div{display:flex;align-items:center;gap:.3em;flex-wrap:wrap;justify-content:center}
-.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05}
-.frac>span:first-child{border-bottom:5px solid currentColor;padding:0 .12em .04em}
-.slot{min-width:1.5em;height:1.3em;padding:0 .15em;border-radius:14px;border:4px solid var(--line);background:var(--paper);font:inherit;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
-.expr.word .slot{min-width:2.4em;height:1.6em}
-.slot.on{border-color:var(--plum);box-shadow:0 0 0 5px var(--chip)}
-.slot.right{border-color:var(--ok);color:var(--ok);box-shadow:none}
-.slot.wrong{border-color:var(--bad);color:var(--bad)}
-.slot.nudge,.tok.wrong{animation:shake .4s}
-.tok{font:inherit;color:inherit;padding:0 .2em;border-radius:14px;border:4px dashed var(--line);background:var(--paper)}
-.tok.right{border:4px solid var(--ok);background:var(--ok);color:#fff}
-.tok.wrong{border-color:var(--bad);color:var(--soft)}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:360px;margin:0 auto}
-.key{height:68px;border-radius:18px;background:var(--paper);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font:800 32px "Baloo 2",system-ui,sans-serif}
-.key:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.key.ok{background:var(--sun);border-color:#D9A21F;box-shadow:0 4px 0 #C99016;color:#2B1F45;font-size:21px}
+.stage{max-width:900px;margin:0 auto;padding:6px 22px 30px;display:grid;gap:18px}
+.task{font:600 clamp(22px,3vw,28px)/1.2 Fredoka,system-ui,sans-serif;color:var(--soft)}
+.card{background:var(--paper);border-radius:28px;padding:24px;display:grid;gap:14px;justify-items:center;text-align:center}
+.fi{font:700 clamp(32px,5.4vw,52px)/1.15 Fredoka,system-ui,sans-serif}
+.en{font:700 clamp(30px,5vw,48px)/1.2 Fredoka,system-ui,sans-serif;color:var(--mag)}
+.sub{color:var(--soft);font-size:19px}
+.gap{display:inline-block;min-width:3.2em;border-bottom:5px solid var(--mag);margin:0 .1em;color:var(--ok)}
+.gap.wrong{color:var(--bad);border-color:var(--bad)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.ch{background:var(--paper);border:3px solid var(--line);border-radius:20px;min-height:76px;padding:10px 14px;font:600 26px/1.15 Fredoka,system-ui,sans-serif;box-shadow:0 4px 0 var(--line)}
+.ch.right{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:none}
+.ch.wrong{border-color:var(--bad);color:var(--soft);text-decoration:line-through;text-decoration-color:var(--bad);box-shadow:none}
+.write{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.write .pre{font:700 34px Fredoka,system-ui,sans-serif;color:var(--soft)}
+.write input{flex:1 1 260px;max-width:520px;font:600 32px Fredoka,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:4px solid var(--line);border-radius:18px;padding:10px 16px;min-height:68px}
+.write input:focus{border-color:var(--mag);outline:none}
+.write input.right{border-color:var(--ok);color:var(--ok)}
+.write input.wrong{border-color:var(--bad);color:var(--bad)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;width:100%}
+.pairs .col{display:grid;gap:12px;align-content:start}
+.pc{background:var(--paper);border:3px solid var(--line);border-radius:18px;min-height:64px;padding:8px 12px;font:600 22px/1.15 Fredoka,system-ui,sans-serif;box-shadow:0 4px 0 var(--line)}
+.pc.en-side{background:var(--sky);border-color:transparent;box-shadow:0 4px 0 #A9CFE3}
+.pc.sel{border-color:var(--mag);box-shadow:0 0 0 4px var(--chip)}
+.pc.done{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:none;opacity:.85}
+.pc.bad{animation:shake .4s;border-color:var(--bad)}
+.line{min-height:84px;width:100%;border-radius:20px;border:3px dashed var(--line);padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;justify-content:center}
+.line.right{border-style:solid;border-color:var(--ok)}
+.line.wrong{border-style:solid;border-color:var(--bad);animation:shake .4s}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{background:var(--sky);border-radius:16px;padding:10px 16px;min-height:58px;font:600 26px/1.2 Fredoka,system-ui,sans-serif;box-shadow:0 4px 0 #A9CFE3}
+.line .tile{background:var(--chip);box-shadow:0 3px 0 var(--line)}
+.zoo{font-size:clamp(34px,5vw,48px);line-height:1.2;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:620px}
 .feedback{min-height:56px;font-size:21px;font-weight:700;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .feedback.ok{color:var(--ok)}.feedback.bad{color:var(--bad)}
-.pts{font:800 22px/1 "Baloo 2",system-ui,sans-serif;background:var(--sun);color:#2B1F45;border-radius:999px;padding:8px 14px 5px;animation:pop .45s ease-out}
+.say{width:52px;height:52px;border-radius:50%;background:var(--sky);flex:none;display:grid;place-items:center}
+.say svg{width:26px;height:26px}
+.pts{font:700 22px/1 Fredoka,system-ui,sans-serif;background:var(--sun);color:#3A1630;border-radius:999px;padding:8px 14px;animation:pop .45s ease-out}
 .next{margin-left:auto}
 @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 @keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
-@media (min-width:900px) and (orientation:landscape){
-  .stage.side{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"q q" "work pad" "fb fb"}
-  .stage.side .q{grid-area:q}.stage.side .work{grid-area:work}.stage.side .pad{grid-area:pad}.stage.side .feedback{grid-area:fb}
-}
-@media (max-width:560px){.key{height:60px}.ball{width:28px;height:28px}.bowl{width:calc(50% - 10px)}}
+@media (max-width:560px){.opts{grid-template-columns:1fr}.ch{min-height:62px;font-size:22px}.pc{font-size:18px}.card{padding:18px 14px}.write .pre{font-size:26px}.write input{font-size:26px}}
 </style>
 <section class="screen" id="quiz">
   <div class="bar">
-    <button class="quit" id="quit" aria-label="Lopeta peli">✕</button>
+    <button class="quit" id="quit" aria-label="Lopeta">✕</button>
     <div class="progress" id="progress"></div>
     <div class="score"><span id="score">0</span><small>pistettä</small></div>
   </div>
@@ -169,210 +140,200 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .result{text-align:center;padding-top:30px}
 .stars{font-size:68px;letter-spacing:8px;margin:10px 0;color:var(--sun)}
 .stars .off{color:var(--line)}
-.result h2{font-size:clamp(40px,6vw,60px);color:var(--plum)}
-.result .sub{color:var(--soft);font-size:20px;margin:8px 0 24px}
-.record{display:inline-block;background:var(--ball);color:#fff;border-radius:999px;padding:6px 18px;font-weight:700;animation:pop .5s ease-out}
+.result h2{font-size:clamp(40px,6vw,60px);color:var(--mag)}
+.result .sub{margin:8px 0 24px}
+.record{display:inline-block;background:var(--mag);color:#fff;border-radius:999px;padding:6px 18px;font-weight:700;animation:pop .5s ease-out}
 .missed{text-align:left;margin:30px auto 0;max-width:760px;background:var(--paper);border-radius:24px;padding:18px 22px}
 .missed h3{font-size:26px;margin-bottom:8px}
 .missed li{margin:6px 0}
+.missed b{color:var(--mag)}
 </style>
 <section class="screen" id="result"><div class="wrap result" id="resultBox"></div></section>
 
 <style>
-.memo-head{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
-.memo-head h2{font-size:40px;color:var(--plum)}
-.memo{display:grid;gap:18px}
-.mcard{background:var(--paper);border-radius:24px;padding:20px 22px;display:grid;gap:12px}
-.mcard h3{font-size:28px;color:var(--plum)}
-.mcard .balls{display:flex;flex-wrap:wrap;gap:6px}
-.mexp{font:800 clamp(34px,5vw,48px)/1.2 "Baloo 2",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:.2em;align-items:flex-end}
-.lab{display:inline-flex;flex-direction:column;align-items:center}
-.lab small{font:700 16px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--soft);order:-1;margin-bottom:2px}
-.lab.under small{order:1;margin:2px 0 0}
-.mcard p{margin:0;color:var(--soft)}
+.lhead{display:flex;align-items:center;gap:14px;margin:6px 0 6px}
+.lhead h2{font-size:40px;color:var(--mag)}
+.wl h3{font-size:26px;margin:24px 0 10px}
+.wl table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:18px;overflow:hidden}
+.wl td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.wl td:first-child{font:600 21px Fredoka,system-ui,sans-serif;color:var(--mag);width:50%}
+.wl tr{cursor:pointer}
+.grammar{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.gbox{background:var(--paper);border-radius:18px;padding:14px 18px}
+.gbox p{margin:4px 0}
+.gbox b{color:var(--mag);font-family:Fredoka,system-ui,sans-serif;font-size:21px}
 </style>
-<section class="screen" id="memo"><div class="wrap">
-  <div class="memo-head"><button class="quit" id="memoBack" aria-label="Takaisin">✕</button><h2>Muistilista</h2></div>
-  <div class="memo">
-    <div class="mcard">
-      <h3>Jaetaan tasan</h3>
-      <div class="balls"><i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i><span style="width:16px"></span><i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i></div>
-      <div class="mexp"><span class="lab"><small>jaettava</small>10</span><span>:</span><span class="lab"><small>jakaja</small>2</span><span>=</span><span class="lab"><small>osamäärä</small>5</span></div>
-      <p>Kymmenen palloa jaetaan kahteen kulhoon. Kumpaankin kulhoon tulee viisi palloa. Saman voi kirjoittaa myös murtoviivalla: 10 jaettuna 2:lla.</p>
+<section class="screen" id="list"><div class="wrap">
+  <div class="lhead"><button class="quit" id="listBack" aria-label="Takaisin">✕</button><h2>Sanalista</h2></div>
+  <p class="sub" style="margin:0">Napauta riviä, niin kuulet sen englanniksi.</p>
+  <div class="wl">
+    <h3>Muista nämä</h3>
+    <div class="grammar">
+      <div class="gbox"><p><b>I am</b> minä olen</p><p><b>you are</b> sinä olet</p><p><b>he / she / it is</b> hän on, se on</p><p><b>we are</b> me olemme</p><p><b>you are</b> te olette</p><p><b>they are</b> he / ne ovat</p></div>
+      <div class="gbox"><p><b>I'm</b> = I am</p><p><b>he's, she's, it's</b> = he is, she is, it is</p><p><b>we're, you're, they're</b> = we are, you are, they are</p><p><b>What's that?</b> = What is that?</p></div>
+      <div class="gbox"><p>Yksi: <b>a dog, a cat</b></p><p>Vokaalin edessä: <b>an aunt, an uncle</b></p><p>Monta: lisää loppuun s: <b>dogs, cats, aunts</b></p><p><b>he</b> = poika tai mies, <b>she</b> = tyttö tai nainen, <b>it</b> = asia tai eläin</p></div>
     </div>
-    <div class="mcard">
-      <h3>Jako ei mene tasan</h3>
-      <div class="balls"><i class="ball"></i><i class="ball"></i><i class="ball"></i><span style="width:16px"></span><i class="ball"></i><i class="ball"></i><i class="ball"></i><span style="width:16px"></span><i class="ball" style="outline:3px dashed var(--bad);border-radius:50%;outline-offset:2px"></i></div>
-      <div class="mexp"><span>7 : 2 =</span><span class="lab under"><small>osamäärä</small>3,</span><span>jää</span><span class="lab under"><small>jakojäännös</small>1</span></div>
-      <p>Seitsemän palloa ei mene tasan kahteen kulhoon. Kumpaankin tulee kolme, ja yksi pallo jää yli. Jakojäännös on aina pienempi kuin jakaja.</p>
-    </div>
-    <div class="mcard">
-      <h3>Jakolasku ja kertolasku kuuluvat yhteen</h3>
-      <div class="mexp"><span>12 : 2 = 6</span><span style="color:var(--soft);padding:0 .3em">ja</span><span>2 · 6 = 12</span></div>
-      <p>Kun pallot jaetaan kahteen kassiin, kumpaankin tulee 6. Kun kahdessa kassissa on kummassakin 6 palloa, palloja on yhteensä 12. Jakolaskun voi tarkistaa kertolaskulla.</p>
-    </div>
+    <div id="wl"></div>
   </div>
 </div></section>
 
 <script>
 {
-const KINDS = [
-  ["mix","Sekoitus"],["share","Jaa kulhoihin"],["group","Tee ryhmiä"],["calc","Laske"],
-  ["rem","Jää yli"],["fact","Kerto ja jako"],["word","Sanatehtävät"],["terms","Osien nimet"]
+/* ---------- content from chapters 4 and 5 ---------- */
+// [english, finnish, unit]
+const W = [
+  ["the street party","katujuhlat",4],["a street","katu",4],["a party","juhla",4],["there","siellä",4],["here","täällä",4],
+  ["candyfloss","hattara",4],["near","lähellä",4],["where","missä",4],["she","hän (tyttö)",4],["he","hän (poika)",4],
+  ["What's that?","Mikä tuo on?",4],["Who's that?","Kuka tuo on?",4],["a machine","kone",4],["I see.","Ymmärrän.",4],["very","hyvin",4],
+  ["clever","nokkela",4],["a bit","hieman",4],["silly","höpsö",4],["over there","tuolla",4],["Watch out!","Varo!",4],
+  ["everywhere","kaikkialla",4],["in the air","ilmassa",4],["hair","hiukset",4],["family","perhe",4],
+  ["good","hyvä",4],["nice","kiva",4],["funny","hauska",4],["happy","iloinen",4],["young","nuori",4],["crazy","hullu",4],
+  ["my mum","äitini",4],["my dad","isäni",4],["my sister","siskoni",4],["my brother","veljeni",4],["my half-sister","sisarpuoleni",4],
+  ["my stepdad","isäpuoleni",4],["my granny","isoäitini",4],["my granddad","isoisäni",4],["my uncle","setäni",4],["my aunt","tätini",4],["my friend","ystäväni",4],
+  ["a farm","maatila",5],["like","pitää",5],["a game","peli",5],["how many","kuinka monta",5],["see","nähdä",5],
+  ["yuck","yäk",5],["horrible","kamala",5],["lovely","ihana",5],["my","minun",5],["your","sinun",5],["a turn","vuoro",5],
+  ["only","vain",5],["Woof!","Hau!",5],["Not you!","Et sinä!",5],["Go for it!","Anna mennä!",5],["go","mennä",5],
+  ["Help!","Apua!",5],["but","mutta",5],["look","katsoa",5],["I have","minulla on",5],["so","joten",5],
+  ["a cat","kissa",5],["a dog","koira",5],["a guinea pig","marsu",5],["a hamster","hamsteri",5],["a lizard","lisko",5],["a snake","käärme",5],
+  ["a horse","hevonen",5],["a spider","hämähäkki",5],["a budgie","undulaatti",5],["a rabbit","kani",5],["a goldfish","kultakala",5],["a tortoise","kilpikonna",5]
 ];
+// sentences: [english, finnish, unit]
+const SENT = [
+  ["I'm here.","Minä olen täällä.",4],["You're here.","Sinä olet täällä.",4],["It's here.","Se on täällä.",4],
+  ["What's that?","Mikä tuo on?",4],["It's a candyfloss machine.","Se on hattarakone.",4],["Granddad is very clever.","Isoisä on hyvin nokkela.",4],
+  ["He is a bit silly.","Hän on hieman höpsö.",4],["Is he here?","Onko hän täällä?",4],["He's over there.","Hän on tuolla.",4],
+  ["Who's that?","Kuka tuo on?",4],["That's my friend.","Tuo on minun ystäväni.",4],["This is my sister.","Tämä on siskoni.",4],
+  ["My granddad is clever.","Isoisäni on nokkela.",4],["We are happy.","Me olemme iloisia.",4],["I am young.","Minä olen nuori.",4],
+  ["Candyfloss is good.","Hattara on hyvää.",4],["She is nice.","Hän on kiva.",4],["They are funny.","He ovat hauskoja.",4],
+  ["It's a nice game.","Se on kiva peli.",5],["How many rabbits?","Kuinka monta kania?",5],["I see six rabbits.","Minä näen kuusi kania.",5],
+  ["I see eleven spiders.","Minä näen yksitoista hämähäkkiä.",5],["Spiders are horrible.","Hämähäkit ovat kamalia.",5],["Spiders are lovely.","Hämähäkit ovat ihania.",5],
+  ["I only see three cats.","Minä näen vain kolme kissaa.",5],["I have four cats.","Minulla on neljä kissaa.",5],["I only see one dog.","Minä näen vain yhden koiran.",5],
+  ["I like snakes.","Minä pidän käärmeistä.",5],["Your turn.","Sinun vuorosi.",5],["My dog is brown.","Minun koirani on ruskea.",5],
+  ["Your cat is clever.","Sinun kissasi on nokkela.",5],["Lizards are horrible.","Liskot ovat kamalia.",5],["I have seven rabbits.","Minulla on seitsemän kania.",5],
+  ["I have a goldfish.","Minulla on kultakala.",5],["How many dogs?","Kuinka monta koiraa?",5],["Snakes are horrible.","Käärmeet ovat kamalia.",5]
+];
+// gap sentences: [before, answer, after, finnish, unit, option set]
+const BE = ["am","is","are"], PRO = ["He","She","It"];
+const FILL = [
+  ["I","am","happy.","Minä olen iloinen.",4,BE],["You","are","very nice.","Sinä olet hyvin kiva.",4,BE],["We","are","sisters.","Me olemme siskoja.",4,BE],
+  ["He","is","my dad.","Hän on isäni.",4,BE],["She","is","my funny aunt.","Hän on hauska tätini.",4,BE],["It","is","a nice home.","Se on kiva koti.",4,BE],
+  ["They","are","so clever!","He ovat niin nokkelia!",4,BE],["You","are","my lovely family!","Te olette ihana perheeni!",4,BE],["I","am","a bit crazy.","Minä olen hieman hullu.",4,BE],
+  ["Granddad","is","very clever.","Isoisä on hyvin nokkela.",4,BE],["Hazel and Will","are","there.","Hazel ja Will ovat siellä.",4,BE],
+  ["","She","is my sister.","Hän on siskoni.",4,PRO],["","He","is my uncle.","Hän on setäni.",4,PRO],["","It","is a machine.","Se on kone.",4,PRO],
+  ["","She","is my granny.","Hän on isoäitini.",4,PRO],["","He","is my brother.","Hän on veljeni.",4,PRO],["","It","is an ice cream.","Se on jäätelö.",4,PRO],
+  ["What's","that","?","Mikä tuo on?",4],["It's a candyfloss","machine","!","Se on hattarakone!",4],["Watch","out","!","Varo!",4],
+  ["He's over","there",".","Hän on tuolla.",4],["Candyfloss","everywhere","!","Hattaraa kaikkialla!",4],["And in my","hair","!","Ja minun hiuksissani!",4],
+  ["But he is a bit","silly",".","Mutta hän on hieman höpsö.",4],["My sister and the candyfloss are","near","!","Siskoni ja hattara ovat lähellä!",4],
+  ["Candyfloss?","Where","?","Hattaraa? Missä?",4],["Granddad is very","clever",".","Isoisä on hyvin nokkela.",4],
+  ["How","many","rabbits?","Kuinka monta kania?",5],["I","see","six rabbits.","Minä näen kuusi kania.",5],["Spiders are","horrible","!","Hämähäkit ovat kamalia!",5],
+  ["I","like","snakes!","Minä pidän käärmeistä!",5],["It's a nice","game",".","Se on kiva peli.",5],["Your","turn",", Hazel.","Sinun vuorosi, Hazel.",5],
+  ["I","only","see three cats.","Minä näen vain kolme kissaa.",5],["I","have","four cats.","Minulla on neljä kissaa.",5],["Go for","it","!","Anna mennä!",5],
+  ["Yes, but","look","!","Kyllä, mutta katso!",5],["No, Ginger. Not","you","!","Ei, Ginger. Et sinä!",5],["Spiders are","lovely","!","Hämähäkit ovat ihania!",5],
+  ["","Yuck","! Spiders are horrible.","Yäk! Hämähäkit ovat kamalia.",5]
+];
+const FILLWORDS = [...new Set(FILL.filter(f => !f[5]).map(f => f[1].toLowerCase()))];
+const NUM = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+const NUMFI = ["nolla","yksi","kaksi","kolme","neljä","viisi","kuusi","seitsemän","kahdeksan","yhdeksän","kymmenen","yksitoista","kaksitoista"];
+const PETS = [["rabbit","rabbits","🐰"],["spider","spiders","🕷️"],["cat","cats","🐱"],["dog","dogs","🐶"],["snake","snakes","🐍"],["horse","horses","🐴"],["tortoise","tortoises","🐢"],["lizard","lizards","🦎"],["hamster","hamsters","🐹"],["budgie","budgies","🦜"]];
+const PLURAL = [["dog","koira"],["cat","kissa"],["aunt","täti"],["uncle","setä"],["rabbit","kani"],["spider","hämähäkki"],["snake","käärme"],["lizard","lisko"],["horse","hevonen"],["hamster","hamsteri"],["budgie","undulaatti"],["tortoise","kilpikonna"],["sister","sisko"],["brother","veli"],["game","peli"],["machine","kone"],["friend","ystävä"],["guinea pig","marsu"]];
+const ONEMANY = [["a granny",1],["two horses",0],["brothers",0],["your mum",1],["a tortoise",1],["lizards",0],["a snake",1],["six rabbits",0],["my uncle",1],["cats",0],["an aunt",1],["eleven spiders",0],["a party",1],["sisters",0]];
+
+const KINDS = [["mix","Sekoitus",""],["match","Yhdistä parit","suomi ja englanti"],["write","Kirjoita","sanat ja lauseet"],["fill","Täydennä","puuttuva sana"],["order","Järjestä lause","sanapalat"],["be","am / is / are","ja he / she / it"],["many","Yksi vai monta","a / an, -s"],["count","Laske eläimet","numerot"]];
+const KIND_UNIT = {be:4, many:5, count:5};
 const ROUND = 10;
+
+/* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
-const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 const pick = a => a[Math.floor(Math.random()*a.length)];
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const store = {
-  get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
-  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-};
-const reduced = (() => { try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } })();
-const BALL = '<i class="ball"></i>';
-const S = i => `<button class="slot" data-s="${i}" aria-label="Vastausruutu"></button>`;
-const frac = (a,b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+let enVoice = null;
+function pickVoice(){ try{ const vs = speechSynthesis.getVoices(); enVoice = vs.find(v => /en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; }catch(e){} }
+if("speechSynthesis" in window){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
+function speak(t){ try{ if(!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = enVoice ? enVoice.lang : "en-GB"; if(enVoice) u.voice = enVoice; u.rate = .85; speechSynthesis.speak(u); }catch(e){} }
+const CONTR = [["i'm","i am"],["you're","you are"],["he's","he is"],["she's","she is"],["it's","it is"],["we're","we are"],["they're","they are"],["what's","what is"],["who's","who is"],["that's","that is"]];
+function norm(s){
+  s = " " + String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.!?,]/g," ").replace(/\s+/g," ").trim() + " ";
+  for(const [a,b] of CONTR) s = s.split(" "+a+" ").join(" "+b+" ");
+  return s.trim();
+}
 
-/* ---------- start ---------- */
-const choice = {kind:"mix", level:"easy"};
-$("#kinds").innerHTML = KINDS.map(([v,t],i) => `<button class="opt" data-v="${v}" aria-pressed="${i===0}">${t}</button>`).join("");
+/* ---------- start screen ---------- */
+const choice = {unit:"all", kind:"mix"};
+$("#kinds").innerHTML = KINDS.map(([v,t,s],i) => `<button class="opt" data-v="${v}" aria-pressed="${i===0}">${t}${s ? `<small>${s}</small>` : ""}</button>`).join("");
 document.querySelectorAll("[data-group]").forEach(row => row.addEventListener("click", e => {
   const b = e.target.closest(".opt"); if(!b) return;
   row.querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", o === b));
   choice[row.dataset.group] = b.dataset.v; showBest();
 }));
-const modeKey = () => "jako-best:" + choice.kind + ":" + choice.level;
-function showBest(){ const b = store.get(modeKey(), null); $("#best").textContent = b != null ? "Ennätyksesi tässä pelissä: " + b + " pistettä" : ""; }
+const modeKey = () => "enkku-best:" + choice.unit + ":" + choice.kind;
+function showBest(){ const b = store.get(modeKey(), null); $("#best").textContent = b != null ? "Ennätyksesi tässä harjoituksessa: " + b + " pistettä" : ""; }
 function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0,0); }
+const inUnit = u => choice.unit === "all" || String(u) === choice.unit;
+const pool = (arr, idx) => { const p = arr.filter(x => inUnit(x[idx])); return p.length ? p : arr; };
 
 /* ---------- task generators ---------- */
-const hard = () => choice.level === "hard";
-const maxD = () => hard() ? 10 : 5;
 const GEN = {
-  share(){
-    const d = rnd(2, hard() ? 5 : 4), q = rnd(2, hard() ? 6 : 5), n = d*q;
-    return {q:`Jaa ${n} palloa ${d} kulhoon tasan. Montako palloa tulee yhteen kulhoon?`,
-      vis: el => shareVis(el, n, d), expr:`${n} : ${d} = ${S(0)}`, ans:[q],
-      why:`${n} : ${d} = ${q}, koska ${d} · ${q} = ${n}.`};
+  match(){
+    const p = shuffle(pool(W, 2)).filter(w => w[0].length < 22), seen = new Set(), items = [];
+    for(const w of p){ if(items.length === 5) break; if(seen.has(w[1]) || seen.has(w[0])) continue; seen.add(w[1]); seen.add(w[0]); items.push(w); }
+    return {type:"match", items};
   },
-  group(){
-    const g = rnd(2, hard() ? 5 : 4), k = rnd(2, 6), n = g*k;
-    return {q:`Laita pallot ryhmiin, <b>${g} palloa</b> jokaiseen ryhmään. Montako ryhmää tulee?`,
-      vis: el => groupVis(el, n, g), expr:`${n} : ${g} = ${S(0)}`, ans:[k],
-      why:`${n} : ${g} = ${k}, koska ${k} · ${g} = ${n}.`};
-  },
-  calc(){
-    const d = rnd(2, maxD()), q = rnd(hard() ? 2 : 1, 10), n = d*q;
-    const f = Math.random() < .4;
-    return {q:"Laske jakolasku.", expr: f ? `${frac(n,d)} = ${S(0)}` : `${n} : ${d} = ${S(0)}`, ans:[q],
-      why:`${n} : ${d} = ${q}, koska ${d} · ${q} = ${n}.`};
-  },
-  rem(){
-    const d = rnd(2, hard() ? 9 : 5), q = rnd(1, hard() ? 9 : 6), r = rnd(1, d-1), n = d*q + r;
-    const vis = n <= 24 && d <= 4;
-    const f = !vis && Math.random() < .35;
-    return {q: vis ? `Jaa ${n} palloa ${d} kulhoon tasan. Montako tulee yhteen kulhoon ja montako jää yli?` : "Laske. Muista jakojäännös.",
-      vis: vis ? el => shareVis(el, n, d) : null,
-      expr:`${f ? frac(n,d) : n + " : " + d} = ${S(0)}<span class="nw">, jää ${S(1)}</span>`, ans:[q, r],
-      why:`${n} : ${d} = ${q}, jää ${r}, koska ${d} · ${q} = ${d*q} ja ${n} − ${d*q} = ${r}.`};
-  },
-  fact(){
-    const a = rnd(2, hard() ? 9 : 5), b = rnd(2, hard() ? 10 : 6), c = a*b;
-    const vis = a <= 4 && b <= 6 ? el => bagsVis(el, a, b) : null;
-    if(Math.random() < .5){
-      return {q:`Kertolasku auttaa jakolaskussa. Täydennä.`, vis,
-        expr:`<div class="given">${a} · ${b} = ${c}</div><div>${c} : ${a} = ${S(0)}</div><div>${c} : ${b} = ${S(1)}</div>`, lines:true, ans:[b, a],
-        why:`Koska ${a} · ${b} = ${c}, niin ${c} : ${a} = ${b} ja ${c} : ${b} = ${a}.`};
+  write(){
+    if(Math.random() < .3){
+      const s = pick(pool(SENT, 2));
+      return {type:"write", fi:s[1], pre:"", ans:s[0], say:s[0], label:"Kirjoita lause englanniksi."};
     }
-    return {q:`Mikä luku puuttuu? Kertolasku auttaa jakolaskussa.`, vis,
-      expr:`<div>${a} · ${S(0)} = ${c}</div><div>${c} : ${a} = ${S(1)}</div>`, lines:true, ans:[b, b],
-      why:`${a} · ${b} = ${c}, joten ${c} : ${a} = ${b}.`};
+    const w = pick(pool(W, 2).filter(w => !/[?.]/.test(w[0])));
+    const m = w[0].match(/^(a|an|my|the) (.+)$/);
+    return {type:"write", fi:w[1], pre: m ? m[1] : "", ans: m ? m[2] : w[0], say:w[0], label:"Kirjoita englanniksi."};
   },
-  word(){
-    const d = rnd(2, hard() ? 9 : 5), q = rnd(2, hard() ? 10 : 6), n = d*q, r = rnd(1, d-1), m = n + r;
-    const t = pick([
-      () => ({q:`Joukkueella on ${n} palloa. Pallot jaetaan ${d} kassiin tasan. Montako palloa yhteen kassiin tulee?`, expr:`<div>Vastaus: ${S(0)} palloa</div>`, ans:[q], why:`Lasku: ${n} : ${d} = ${q}. Vastaus: ${q} palloa.`}),
-      () => ({q:`Liikuntatunnilla on ${n} lasta. Opettaja jakaa heidät ${d} joukkueeseen tasan. Montako lasta on yhdessä joukkueessa?`, expr:`<div>Vastaus: ${S(0)} lasta</div>`, ans:[q], why:`Lasku: ${n} : ${d} = ${q}. Vastaus: ${q} lasta.`}),
-      () => ({q:`Mummo leipoo ${n} pullaa. Hän laittaa ne pusseihin, ${d} pullaa jokaiseen pussiin. Montako pussia mummo tarvitsee?`, expr:`<div>Vastaus: ${S(0)} pussia</div>`, ans:[q], why:`Lasku: ${n} : ${d} = ${q}. Vastaus: ${q} pussia.`}),
-      () => ({q:`Kirjassa on ${n} sivua. Luet ${d} sivua joka päivä. Montako päivää kirjan lukemiseen menee?`, expr:`<div>Vastaus: ${S(0)} päivää</div>`, ans:[q], why:`Lasku: ${n} : ${d} = ${q}. Vastaus: ${q} päivää.`}),
-      () => ({q:`${m} karkkia jaetaan ${d} lapselle tasan. Montako karkkia jokainen saa? Montako karkkia jää yli?`, expr:`<div>Jokainen saa ${S(0)} karkkia.</div><div>Yli jää ${S(1)} karkkia.</div>`, ans:[q, r], why:`Lasku: ${m} : ${d} = ${q}, jää ${r}. Jokainen saa ${q}, ja ${r} jää yli.`}),
-      () => ({q:`Joukkueella on ${m} palloa. Ne laitetaan kasseihin, ${d} palloa jokaiseen. Montako kassia tulee täyteen? Montako palloa jää yli?`, expr:`<div>Täysiä kasseja ${S(0)}</div><div>Yli jää ${S(1)} palloa.</div>`, ans:[q, r], why:`Lasku: ${m} : ${d} = ${q}, jää ${r}. Täysiä kasseja on ${q}, ja ${r} palloa jää yli.`}),
-      () => ({q:`Joukkueella on ${d} kassia. Jokaisessa kassissa on ${q} palloa. Montako palloa kasseissa on yhteensä?`, expr:`<div>Vastaus: ${S(0)} palloa</div>`, ans:[n], why:`Tämä on kertolasku: ${d} · ${q} = ${n}. Vastaus: ${n} palloa.`})
-    ])();
-    return {...t, story:true, word:true};
+  fill(){
+    const f = pick(pool(FILL.filter(x => !x[5]), 4));
+    const opts = shuffle([f[1].toLowerCase(), ...shuffle(FILLWORDS.filter(w => w !== f[1].toLowerCase())).slice(0,3)]);
+    return gapTask(f, opts.map(o => f[0] === "" ? o[0].toUpperCase() + o.slice(1) : o));
   },
-  terms(){
-    const d = rnd(2, maxD()), q = rnd(2, 9), withRem = Math.random() < .35, r = withRem ? rnd(1, d-1) : 0, n = d*q + r;
-    const names = ["jaettava","jakaja","osamäärä"].concat(withRem ? ["jakojäännös"] : []);
-    const target = pick(names);
-    const PART = {jaettava:"jaettavaa", jakaja:"jakajaa", "osamäärä":"osamäärää", "jakojäännös":"jakojäännöstä"};
-    const WHY = {jaettava:"Jaettava on luku, joka jaetaan.", jakaja:"Jakaja kertoo, moneenko osaan jaetaan.", "osamäärä":"Osamäärä on jakolaskun vastaus.", "jakojäännös":"Jakojäännös on se, mikä jää yli."};
-    const T = (name, v) => `<button class="tok" data-t="${name}">${v}</button>`;
-    const left = Math.random() < .35 ? `<span class="frac"><span>${T("jaettava", n)}</span><span>${T("jakaja", d)}</span></span>` : `${T("jaettava", n)} : ${T("jakaja", d)}`;
-    return {q:`Napauta <b>${PART[target]}</b>.`, expr:`${left} = ${T("osamäärä", q)}${withRem ? `, jää ${T("jakojäännös", r)}` : ""}`,
-      terms:target, why: WHY[target]};
+  be(){ const f = pick(FILL.filter(x => x[5])); return gapTask(f, f[5]); },
+  order(){
+    const s = pick(pool(SENT, 2));
+    return {type:"order", fi:s[1], ans:s[0], tiles:shuffle(s[0].split(" "))};
+  },
+  many(){
+    const r = Math.random();
+    if(r < .35){
+      const w = pick([["aunt","an"],["uncle","an"],["ice cream","an"],["dog","a"],["cat","a"],["horse","a"],["budgie","a"],["sister","a"],["game","a"],["tortoise","a"],["snake","a"],["machine","a"]]);
+      return {type:"choice", label:"A vai an?", html:`<div class="en"><span class="gap" id="gap">&nbsp;</span> ${w[0]}</div><div class="sub">An tulee vokaalin (a, e, i, o, u) eteen.</div>`, opts:["a","an"], ans:w[1], say:w[1] + " " + w[0], why:`${w[1]} ${w[0]}`};
+    }
+    if(r < .65){
+      const w = pick(ONEMANY);
+      return {type:"choice", label:"Yksi vai monta?", html:`<div class="en">${w[0]}</div>`, opts:["YKSI","MONTA"], ans: w[1] ? "YKSI" : "MONTA", say:w[0], why:`${w[0]} = ${w[1] ? "yksi" : "monta"}`};
+    }
+    const w = pick(PLURAL), n = 2 + Math.floor(Math.random()*11);
+    return {type:"write", fi:`one ${w[0]}`, sub:`${w[1]}. Monta: lisää s.`, pre:NUM[n], ans:w[0] + "s", say:`${NUM[n]} ${w[0]}s`, why:`one ${w[0]}, ${NUM[n]} ${w[0]}s`, label:"Kirjoita monikko."};
+  },
+  count(){
+    const p = pick(PETS), n = 2 + Math.floor(Math.random()*11);
+    const near = shuffle([n-2,n-1,n+1,n+2].filter(x => x >= 2 && x <= 12)).slice(0,3);
+    return {type:"choice", label:`How many ${p[1]}?`, html:`<div class="zoo" aria-label="${n} ${p[1]}">${Array(n).fill(`<span>${p[2]}</span>`).join("")}</div><div class="en">I see <span class="gap" id="gap">&nbsp;</span> ${p[1]}.</div>`, opts:shuffle([n, ...near]).map(x => NUM[x]), ans:NUM[n], say:`I see ${NUM[n]} ${p[1]}.`, why:`I see ${NUM[n]} ${p[1]}. (${NUMFI[n]})`};
   }
 };
-
-/* ---------- visuals ---------- */
-let timer = null;
-function fly(b, target){
-  const r1 = b.getBoundingClientRect();
-  target.appendChild(b);
-  if(reduced || !b.animate) return;
-  const r2 = b.getBoundingClientRect();
-  try{ b.animate([{transform:`translate(${r1.left-r2.left}px,${r1.top-r2.top}px)`},{transform:"none"}], {duration:360, easing:"cubic-bezier(.3,.7,.4,1)"}); }catch(e){}
-}
-function shareVis(el, n, d){
-  clearInterval(timer);
-  el.innerHTML = `
-    <div class="pile" id="pile" aria-label="Napauta, niin pallo siirtyy kulhoon">${BALL.repeat(n)}</div>
-    <div class="bowls">${'<div class="bowl"><div class="in"></div></div>'.repeat(d)}</div>
-    <div class="left" id="left" hidden><span>Jää yli:</span><div class="in"></div></div>
-    <div class="vtools"><button class="ghost" id="one">Jaa yksi</button><button class="ghost" id="allb">Jaa kaikki</button><button class="ghost" id="reset">Aloita alusta</button></div>`;
-  let i = 0;
-  const bowls = [...el.querySelectorAll(".bowl .in")];
-  const step = () => {
-    const balls = el.querySelectorAll("#pile .ball");
-    if(!balls.length) return false;
-    if(i % d === 0 && balls.length < d){
-      const left = el.querySelector("#left"); left.hidden = false;
-      [...balls].forEach(b => fly(b, left.querySelector(".in")));
-      return false;
-    }
-    fly(balls[balls.length-1], bowls[i % d]); i++;
-    return true;
-  };
-  el.querySelector("#pile").onclick = () => { clearInterval(timer); step(); };
-  el.querySelector("#one").onclick = () => { clearInterval(timer); step(); };
-  el.querySelector("#allb").onclick = () => { clearInterval(timer); timer = setInterval(() => { if(!step()) clearInterval(timer); }, reduced ? 20 : 150); };
-  el.querySelector("#reset").onclick = () => shareVis(el, n, d);
-}
-function groupVis(el, n, g){
-  let m = 0;
-  const render = () => {
-    const loose = n - m*g;
-    el.innerHTML = `
-      <div class="field" id="field" aria-label="Napauta, niin syntyy uusi ryhmä">${Array.from({length:m}, (_, j) => `<span class="grp${j === m-1 ? " new" : ""}">${BALL.repeat(g)}</span>`).join("")}${BALL.repeat(loose)}</div>
-      <div class="vtools"><button class="ghost" id="mk" ${loose < g ? "disabled" : ""}>Tee ${g} pallon ryhmä</button><button class="ghost" id="reset">Aloita alusta</button></div>`;
-    const add = () => { if(n - m*g >= g){ m++; render(); } };
-    el.querySelector("#field").onclick = add;
-    el.querySelector("#mk").onclick = add;
-    el.querySelector("#reset").onclick = () => { m = 0; render(); };
-  };
-  render();
-}
-function bagsVis(el, a, b){
-  el.innerHTML = `<div class="bags">${`<div class="bag"><div class="in">${BALL.repeat(b)}</div></div>`.repeat(a)}</div>`;
+function gapTask(f, opts){
+  const [b, a, after, fi] = f;
+  const html = `<div class="en">${esc(b)}${b ? " " : ""}<span class="gap" id="gap">&nbsp;</span>${/^[.!?,]/.test(after) ? "" : " "}${esc(after)}</div><div class="sub">${esc(fi)}</div>`;
+  const full = `${b}${b ? " " : ""}${a}${/^[.!?,]/.test(after) ? "" : " "}${after}`;
+  return {type:"choice", label:"Valitse puuttuva sana.", html, opts, ans:a, say:full, why:full};
 }
 
 /* ---------- game ---------- */
 let game = null, cur = null;
+function kindsFor(){
+  return ["match","write","fill","order","be","many","count"].filter(k => !KIND_UNIT[k] || choice.unit === "all" || String(KIND_UNIT[k]) === choice.unit);
+}
 function startGame(){
-  const kinds = KINDS.map(k => k[0]).filter(k => k !== "mix");
   let seq;
-  if(choice.kind === "mix"){ seq = shuffle(kinds).concat(shuffle(kinds)).slice(0, ROUND); }
+  if(choice.kind === "mix"){ const ks = kindsFor(); seq = shuffle(ks.concat(ks)).slice(0, ROUND); }
   else seq = Array(ROUND).fill(choice.kind);
   game = {seq, i:0, score:0, streak:0, results:[], missed:[]};
   $("#progress").innerHTML = seq.map(() => "<i></i>").join("");
@@ -380,94 +341,149 @@ function startGame(){
   show("quiz"); renderQ();
 }
 function renderProgress(){ [...$("#progress").children].forEach((el,i) => el.className = game.results[i] || (i === game.i ? "now" : "")); }
-const KEYS = `<div class="keys">${[1,2,3,4,5,6,7,8,9].map(k => `<button class="key" data-k="${k}">${k}</button>`).join("")}<button class="key" data-k="del" aria-label="Pyyhi">⌫</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok">Tarkista</button></div>`;
-
 function renderQ(){
-  clearInterval(timer);
   const t = GEN[game.seq[game.i]]();
-  cur = {t, tries:0, done:false, vals:(t.ans || []).map(() => ""), active:0};
+  cur = {t, tries:0, done:false, hint:0};
   renderProgress();
   const st = $("#stage");
-  st.className = "stage" + (t.vis ? " side" : "");
-  st.innerHTML = `
-    <div class="q${t.story ? " story" : ""}">${t.q}</div>
-    ${t.vis ? '<div class="work" id="work"></div>' : ""}
-    <div class="pad"><div class="expr${t.lines ? " lines" : ""}${t.word ? " word" : ""}">${t.expr}</div>${t.terms ? "" : KEYS}</div>
-    <div class="feedback" id="fb"></div>`;
-  if(t.vis) t.vis($("#work"));
-  if(t.terms){
-    st.querySelectorAll(".tok").forEach(b => b.onclick = () => tapTerm(b));
-  } else {
-    st.querySelectorAll(".slot").forEach(s => s.onclick = () => { if(cur.done) return; cur.active = +s.dataset.s; paint(); });
-    st.querySelectorAll(".key").forEach(k => k.onclick = () => press(k.dataset.k));
-    paint();
-  }
+  if(t.type === "match") renderMatch(st, t);
+  else if(t.type === "choice") renderChoice(st, t);
+  else if(t.type === "write") renderWrite(st, t);
+  else renderOrder(st, t);
 }
-function paint(){
-  document.querySelectorAll("#stage .slot").forEach(s => {
-    const i = +s.dataset.s;
-    s.textContent = cur.vals[i];
-    s.classList.toggle("on", !cur.done && i === cur.active);
+
+function renderChoice(st, t){
+  st.innerHTML = `<div class="task">${esc(t.label)}</div><div class="card">${t.html}<div class="opts">${t.opts.map(o => `<button class="ch" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div></div><div class="feedback" id="fb"></div>`;
+  st.querySelectorAll(".ch").forEach(b => b.onclick = () => {
+    if(cur.done || b.classList.contains("wrong")) return;
+    cur.tries++;
+    const gap = $("#gap");
+    if(b.dataset.o.toLowerCase() === String(t.ans).toLowerCase()){ b.classList.add("right"); if(gap){ gap.textContent = t.ans; gap.classList.remove("wrong"); } return win(t.why, t.say); }
+    b.classList.add("wrong"); game.streak = 0;
+    if(gap){ gap.textContent = b.dataset.o; gap.classList.add("wrong"); }
+    if(cur.tries >= 2){ [...st.querySelectorAll(".ch")].find(x => x.dataset.o.toLowerCase() === String(t.ans).toLowerCase()).classList.add("right"); if(gap){ gap.textContent = t.ans; gap.classList.remove("wrong"); } return lose(t.why, t.say); }
+    nudge("Melkein! Yritä vielä kerran.");
   });
 }
-function press(k){
-  if(!cur || cur.done || cur.t.terms) return;
-  if(k === "ok") return check();
-  const slot = document.querySelector(`#stage .slot[data-s="${cur.active}"]`);
-  if(slot) slot.classList.remove("wrong");
-  if(k === "del"){ cur.vals[cur.active] = cur.vals[cur.active].slice(0, -1); }
-  else if(cur.vals[cur.active].length < 3){ cur.vals[cur.active] = (cur.vals[cur.active] + k).replace(/^0+(?=\d)/, ""); }
-  paint();
+
+function renderWrite(st, t){
+  st.innerHTML = `<div class="task">${esc(t.label)}</div>
+    <div class="card"><div class="fi">${esc(t.fi)}</div>${t.sub ? `<div class="sub">${esc(t.sub)}</div>` : ""}
+      <form class="write" id="wf">${t.pre ? `<span class="pre">${esc(t.pre)}</span>` : ""}<input id="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Vastaus englanniksi"></form>
+      <div class="tools"><button class="big" id="chk" type="button">Tarkista</button><button class="ghost" id="hint" type="button">Vihje</button><button class="say" id="lis" type="button" aria-label="Kuuntele">${SPEAKER}</button></div>
+    </div><div class="feedback" id="fb"></div>`;
+  const inp = $("#inp");
+  setTimeout(() => { try{ inp.focus(); }catch(e){} }, 60);
+  const why = t.why || `${t.pre ? t.pre + " " : ""}${t.ans} = ${t.fi}`;
+  const check = () => {
+    if(cur.done) return;
+    let v = inp.value;
+    if(!v.trim()){ nudge("Kirjoita vastaus ensin."); return; }
+    if(t.pre) v = v.replace(new RegExp("^\\s*" + t.pre + "\\s+", "i"), "");
+    cur.tries++;
+    if(norm(v) === norm(t.ans)){ inp.className = "right"; inp.blur(); return win(why, t.say); }
+    inp.className = "wrong"; game.streak = 0;
+    if(cur.tries >= 2){ inp.value = t.ans; inp.blur(); return lose(why, t.say); }
+    nudge("Melkein! Tarkista kirjaimet ja yritä vielä kerran.");
+    setTimeout(() => { inp.className = ""; }, 900);
+  };
+  $("#wf").onsubmit = e => { e.preventDefault(); check(); };
+  $("#chk").onclick = check;
+  $("#lis").onclick = () => { cur.hint = Math.max(cur.hint, 1); speak(t.say); };
+  $("#hint").onclick = () => {
+    if(cur.done) return;
+    cur.hint++;
+    const n = Math.min(t.ans.length, cur.hint + (t.ans.length > 8 ? 1 : 0));
+    inp.value = t.ans.slice(0, n); inp.className = ""; inp.focus();
+    nudge("Vihje käytetty: oikeasta vastauksesta saat 5 pistettä.");
+  };
 }
-function check(){
-  const slots = [...document.querySelectorAll("#stage .slot")];
-  const empty = cur.vals.findIndex(v => v === "");
-  if(empty >= 0){
-    cur.active = empty; paint();
-    const s = slots[empty]; s.classList.remove("nudge"); void s.offsetWidth; s.classList.add("nudge");
-    const fb = $("#fb"); fb.className = "feedback bad"; fb.textContent = "Täytä kaikki ruudut.";
-    return;
+
+function renderOrder(st, t){
+  st.innerHTML = `<div class="task">Järjestä sanat lauseeksi.</div>
+    <div class="card"><div class="fi">${esc(t.fi)}</div>
+      <div class="line" id="line" aria-label="Lauseesi"></div>
+      <div class="tiles" id="tiles">${t.tiles.map((w,i) => `<button class="tile" data-i="${i}">${esc(w)}</button>`).join("")}</div>
+      <div class="tools"><button class="ghost" id="clr">Aloita alusta</button></div>
+    </div><div class="feedback" id="fb"></div>`;
+  const line = $("#line"), tiles = $("#tiles");
+  const move = b => {
+    if(cur.done) return;
+    (b.parentElement === tiles ? line : tiles).appendChild(b);
+    line.classList.remove("wrong");
+    if(!tiles.children.length) check();
+  };
+  st.querySelectorAll(".tile").forEach(b => b.onclick = () => move(b));
+  $("#clr").onclick = () => { if(cur.done) return; [...line.children].forEach(b => tiles.appendChild(b)); line.classList.remove("wrong"); };
+  function check(){
+    const got = [...line.children].map(b => b.textContent).join(" ");
+    cur.tries++;
+    if(got === t.ans){ line.classList.add("right"); return win(`${t.ans} = ${t.fi}`, t.ans); }
+    game.streak = 0; line.classList.remove("wrong"); void line.offsetWidth; line.classList.add("wrong");
+    if(cur.tries >= 2){
+      line.innerHTML = t.ans.split(" ").map(w => `<span class="tile">${esc(w)}</span>`).join(""); line.classList.remove("wrong"); line.classList.add("right");
+      return lose(`${t.ans} = ${t.fi}`, t.ans);
+    }
+    nudge("Melkein! Järjestys ei vielä täsmää. Napauta sanoja, niin ne palaavat alas.");
   }
-  cur.tries++;
-  const wrong = cur.t.ans.map((a,i) => +cur.vals[i] !== a);
-  if(!wrong.some(Boolean)){ slots.forEach(s => s.classList.add("right")); return win(); }
-  game.streak = 0;
-  if(cur.tries >= 2){
-    cur.vals = cur.t.ans.map(String); cur.done = true; paint();
-    slots.forEach((s,i) => s.classList.add(wrong[i] ? "wrong" : "right"));
-    return lose();
-  }
-  slots.forEach((s,i) => { s.classList.toggle("wrong", wrong[i]); if(wrong[i]){ s.classList.remove("nudge"); void s.offsetWidth; s.classList.add("nudge"); } });
-  const fb = $("#fb"); fb.className = "feedback bad";
-  fb.textContent = wrong.length > 1 ? "Melkein! Korjaa punainen ruutu." : "Melkein! Yritä vielä kerran.";
-  cur.active = wrong.indexOf(true);
-  setTimeout(() => { if(cur.done) return; wrong.forEach((w,i) => { if(w) cur.vals[i] = ""; }); paint(); }, 650);
-  paint();
 }
-function tapTerm(b){
-  if(cur.done || b.classList.contains("wrong")) return;
-  cur.tries++;
-  if(b.dataset.t === cur.t.terms){ b.classList.add("right"); return win(); }
-  b.classList.add("wrong"); game.streak = 0;
-  if(cur.tries >= 2){ document.querySelector(`#stage .tok[data-t="${cur.t.terms}"]`).classList.add("right"); return lose(); }
-  const fb = $("#fb"); fb.className = "feedback bad"; fb.textContent = "Melkein! Yritä vielä kerran.";
+
+function renderMatch(st, t){
+  const fiSide = shuffle(t.items), enSide = shuffle(t.items);
+  st.innerHTML = `<div class="task">Yhdistä parit: napauta suomenkielistä sanaa ja sitten englanninkielistä.</div>
+    <div class="card"><div class="pairs"><div class="col">${fiSide.map(w => `<button class="pc" data-k="${esc(w[0])}" data-side="fi">${esc(w[1])}</button>`).join("")}</div>
+    <div class="col">${enSide.map(w => `<button class="pc en-side" data-k="${esc(w[0])}" data-side="en">${esc(w[0])}</button>`).join("")}</div></div></div>
+    <div class="feedback" id="fb"></div>`;
+  let sel = null, left = t.items.length;
+  cur.mistakes = 0; cur.bad = new Set();
+  st.querySelectorAll(".pc").forEach(b => b.onclick = () => {
+    if(cur.done || b.classList.contains("done")) return;
+    if(b.dataset.side === "en") speak(b.dataset.k);
+    if(!sel || sel.dataset.side === b.dataset.side){ if(sel) sel.classList.remove("sel"); sel = b; b.classList.add("sel"); return; }
+    if(sel.dataset.k === b.dataset.k){
+      sel.classList.remove("sel"); sel.classList.add("done"); b.classList.add("done"); sel = null; left--;
+      if(!left) finishMatch(t);
+    } else {
+      cur.mistakes++; game.streak = 0;
+      [sel, b].forEach(x => { x.classList.remove("bad"); void x.offsetWidth; x.classList.add("bad"); });
+      cur.bad.add(sel.dataset.side === "fi" ? sel.dataset.k : b.dataset.k);
+      sel.classList.remove("sel"); sel = null;
+      nudge("Ei pari. Kokeile toista.");
+    }
+  });
 }
-function win(){
-  cur.done = true; if(!cur.t.terms) paint();
-  const first = cur.tries === 1, pts = first ? 10 : 5;
-  if(first) game.streak++; else { game.streak = 0; game.missed.push(cur.t.why); }
-  const bonus = first && game.streak > 0 && game.streak % 3 === 0 ? 5 : 0;
+function finishMatch(t){
+  cur.done = true;
+  const m = cur.mistakes, pts = m === 0 ? 10 : m <= 2 ? 5 : 0;
+  t.items.filter(w => cur.bad.has(w[0])).forEach(w => game.missed.push(`<b>${esc(w[0])}</b> = ${esc(w[1])}`));
+  if(m === 0) game.streak++;
+  const bonus = m === 0 && game.streak % 3 === 0 ? 5 : 0;
+  game.score += pts + bonus;
+  game.results[game.i] = m === 0 ? "ok" : m <= 2 ? "half" : "miss";
+  const fb = $("#fb"); fb.className = "feedback " + (pts ? "ok" : "bad");
+  fb.innerHTML = `<span>${m === 0 ? "Kaikki parit oikein!" : `Valmis! Virheitä ${m}.`}</span>${pts ? `<span class="pts">+${pts}</span>` : ""}${bonus ? `<span class="pts">Putki +${bonus}</span>` : ""}`;
+  after();
+}
+
+function nudge(msg){ const fb = $("#fb"); fb.className = "feedback bad"; fb.textContent = msg; }
+function win(why, say){
+  cur.done = true;
+  const first = cur.tries === 1 && !cur.hint, pts = first ? 10 : 5;
+  if(first) game.streak++; else { game.streak = 0; game.missed.push(esc(why)); }
+  const bonus = first && game.streak % 3 === 0 ? 5 : 0;
   game.score += pts + bonus;
   game.results[game.i] = first ? "ok" : "half";
   const fb = $("#fb"); fb.className = "feedback ok";
-  fb.innerHTML = `<span>${first ? "Oikein!" : "Hyvä, nyt meni oikein!"} ${cur.t.why}</span><span class="pts">+${pts}</span>${bonus ? `<span class="pts">Putki +${bonus}</span>` : ""}`;
-  after();
+  fb.innerHTML = `<button class="say" aria-label="Kuuntele">${SPEAKER}</button><span>${first ? "Great!" : "Good!"} ${esc(why)}</span><span class="pts">+${pts}</span>${bonus ? `<span class="pts">Putki +${bonus}</span>` : ""}`;
+  fb.querySelector(".say").onclick = () => speak(say);
+  speak(say); after();
 }
-function lose(){
-  cur.done = true; game.results[game.i] = "miss"; game.missed.push(cur.t.why);
+function lose(why, say){
+  cur.done = true; game.results[game.i] = "miss"; game.missed.push(esc(why));
   const fb = $("#fb"); fb.className = "feedback bad";
-  fb.innerHTML = `<span>Oikea vastaus: ${cur.t.why}</span>`;
-  after();
+  fb.innerHTML = `<button class="say" aria-label="Kuuntele">${SPEAKER}</button><span>Oikea vastaus: ${esc(why)}</span>`;
+  fb.querySelector(".say").onclick = () => speak(say);
+  speak(say); after();
 }
 function after(){
   $("#score").textContent = game.score; renderProgress();
@@ -478,41 +494,41 @@ function after(){
   $("#fb").appendChild(b);
 }
 function endGame(){
-  clearInterval(timer);
-  const pct = game.score / (game.seq.length * 10);
-  const stars = pct >= .9 ? 3 : pct >= .6 ? 2 : 1;
+  const pct = game.score / (game.seq.length * 10), stars = pct >= .9 ? 3 : pct >= .6 ? 2 : 1;
   const prev = store.get(modeKey(), null), record = prev == null || game.score > prev;
   if(record) store.set(modeKey(), game.score);
-  const msg = stars === 3 ? "Olet jakolaskumestari!" : stars === 2 ? "Hienoa! Vielä vähän harjoitusta." : "Hyvä alku! Kokeile uudestaan.";
+  const msg = stars === 3 ? "Excellent! Olet valmis kokeeseen." : stars === 2 ? "Well done! Vielä vähän harjoitusta." : "Good try! Harjoitellaan lisää.";
   $("#resultBox").innerHTML = `
     ${record && prev != null ? '<div class="record">Uusi ennätys!</div>' : ""}
     <div class="stars" aria-label="${stars} tähteä">${[0,1,2].map(i => `<span class="${i < stars ? "" : "off"}">★</span>`).join("")}</div>
-    <h2>${game.score} pistettä</h2>
-    <p class="sub">${msg}</p>
-    <div class="go" style="justify-content:center"><button class="big" id="again">Pelaa uudestaan</button><button class="ghost" id="home">Valitse toinen peli</button></div>
+    <h2>${game.score} pistettä</h2><p class="sub">${msg}</p>
+    <div class="go" style="justify-content:center"><button class="big" id="again">Harjoittele uudestaan</button><button class="ghost" id="home">Valitse toinen harjoitus</button></div>
     ${game.missed.length ? `<div class="missed"><h3>Kertaa nämä</h3><ul>${game.missed.map(w => `<li>${w}</li>`).join("")}</ul></div>` : ""}`;
   $("#again").onclick = startGame;
   $("#home").onclick = () => { showBest(); show("start"); };
   show("result");
 }
 
-/* quit needs two taps: the page cannot use confirm() */
-let quitTimer = null;
+/* ---------- word list ---------- */
+function renderList(){
+  const sec = (title, rows) => `<h3>${title}</h3><table><tbody>${rows.map(r => `<tr data-say="${esc(r[0])}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>`;
+  $("#wl").innerHTML = sec("4 The street party: sanat", W.filter(w => w[2] === 4)) + sec("4 The street party: lauseet", SENT.filter(s => s[2] === 4))
+    + sec("5 Funny farm: sanat", W.filter(w => w[2] === 5)) + sec("5 Funny farm: lauseet", SENT.filter(s => s[2] === 5))
+    + sec("Numerot", NUM.slice(1).map((n,i) => [n, NUMFI[i+1]]));
+  $("#wl").querySelectorAll("tr").forEach(tr => tr.onclick = () => speak(tr.dataset.say));
+}
+
+/* quit takes two taps: the page cannot show confirm dialogs */
+let qt = null;
 $("#quit").onclick = () => {
   const q = $("#quit");
-  if(q.classList.contains("ask")){ clearTimeout(quitTimer); q.classList.remove("ask"); q.textContent = "✕"; clearInterval(timer); showBest(); show("start"); return; }
+  if(q.classList.contains("ask")){ clearTimeout(qt); q.classList.remove("ask"); q.textContent = "✕"; showBest(); show("start"); return; }
   q.classList.add("ask"); q.textContent = "Lopeta?";
-  quitTimer = setTimeout(() => { q.classList.remove("ask"); q.textContent = "✕"; }, 3000);
+  qt = setTimeout(() => { q.classList.remove("ask"); q.textContent = "✕"; }, 3000);
 };
-document.addEventListener("keydown", e => {
-  if(!$("#quiz").classList.contains("on") || !cur || cur.done) return;
-  if(/^[0-9]$/.test(e.key)) press(e.key);
-  else if(e.key === "Backspace") press("del");
-  else if(e.key === "Enter") press("ok");
-});
 $("#play").onclick = startGame;
-$("#memoBtn").onclick = () => show("memo");
-$("#memoBack").onclick = () => show("start");
+$("#listBtn").onclick = () => { renderList(); show("list"); };
+$("#listBack").onclick = () => show("start");
 showBest();
 }
 </script>
